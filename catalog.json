@@ -1,5 +1,28 @@
 [
   {
+    "vid": "pLeJcFy8eRA",
+    "title": "YouTube 影片閱讀筆記：別再用舊版 herdr! 新版 herdr-app 剛上線,用 mod 讓 agent 自己修改介面, IDE全整合，把所有 Agent 全集中",
+    "channel": "熱血吧 衝浪阿北",
+    "duration": "833",
+    "category": "AI 特工治理與架構",
+    "summary": "架構原則：側邊欄、Tab 列、設定頁全部是 mod（一個資料夾＋一支 main.js）。鐵律：不可直接改內建 mod（重啟會被覆蓋），必須複製一份改名後修改。；高價值實戰 mod 清單（皆由「向 Agent 說一句話」迭代而生）：",
+    "takeaways": [
+      "架構原則：側邊欄、Tab 列、設定頁全部是 mod（一個資料夾＋一支 main.js）。鐵律：不可直接改內建 mod（重啟會被覆蓋），必須複製一份改名後修改。",
+      "高價值實戰 mod 清單（皆由「向 Agent 說一句話」迭代而生）：",
+      "防誤殺 Tab：原生 herdr-app 按 × 會直接結束程式；改寫後按 × 僅收進背景續跑，按垃圾桶才真正關閉。",
+      "k-pick（用剛做好的工具叫 Agent 做下一個工具）：按 Ctrl+F12 點選畫面上任何元素，自動框選截圖並附上「所屬 mod、檔案路徑與座標」貼給 Agent，精準指揮改 UI。",
+      "跨機能力一覽（直接對應教練最在乎的 Skills 檢視！）：在機器上按右鍵，一頁看完該臺機器安裝了哪些 Agent、MCP 與 Skills。",
+      "視覺化模型與強度標記：用寶石（Opus）、羽毛（Sonnet）、葉子（Haiku）與底色深淺一眼辨識各 Agent 算力。",
+      "k-chat（主席制多 Agent 討論室）：主席點名討論，其餘 Agent 唯讀不得改檔，達成共識後才授權單一 Agent 動手。",
+      "k-float 與任務卡整合：桌面常駐便利貼（即時同步檔案寫入）與 Agent 頂部掛載任務卡／Porthole 筆記整合。"
+    ],
+    "analysis_raw": "### 1. 一句話核心定錨\n**新版 `herdr-app`（圖形視窗前端）搭配 `herdr-core`（純背景引擎 `hc`，記憶體僅舊版 TUI 的 1/4），透過一行 `hc machine add` 經由無密碼 SSH 把多臺電腦（Mac、Linux、Windows）的 AI Agent 全部集中到單一視窗與手機 App；其最大革命在於整個 UI 由資料夾內的 `main.js`（`mod`）組成，存檔即熱更新——使用者不必再等官方改版，可直接請 Agent 幫自己寫出防誤殺 Tab、`Ctrl+F12` 點選截圖定位（`k-pick`）、一頁檢視各機 MCP 與 Skills，甚至多 Agent 會議室（`k-chat`）。**\n\n### 2. 為什麼全面淘汰 `tmux` 與舊版 `herdr TUI`？\n| 痛點維度 | 舊環境（`tmux` ＋ 舊 `herdr TUI` ＋ 多套 App） | 新架構（`herdr-app` ＋ `herdr-core`） |\n| :--- | :--- | :--- |\n| **工具碎片化** | VS Code、Claude 桌面版、tmux、Obsidian 各管各的快捷鍵，Agent 一多根本不知道誰在跑、誰在等 | 單一視窗＋官方 iOS／Android 手機 App 集中監控跨機所有 Agent（如一次列出 26 個 Agent） |\n| **伺服器資源耗用** | 舊版 TUI 連畫面一起在背景跑，記憶體佔用高 | 純伺服器只裝 `herdr-core`，**記憶體僅為舊 TUI 的 1/4**（注意：新舊兩套不互通） |\n| **Agent 誤殺事故** | 曾發生 Agent 誤下 `tmux kill-server`（因環境變數蓋過目標）導致全部 Agent 團滅 | `hc` 原生為 Agent 設計（`hc ls`、`hc send <機器/編號>`、`hc read`、`hc wait`），預設只關自己那一個（但仍須規則封鎖重啟整個 core） |\n| **介面擴充性** | 寫死的傳統軟體，想加功能只能等官方或另裝新 App | **全介面皆 `mod`（`main.js`）**，請 Agent 修改存檔後畫面即時生效 |\n\n### 3. 核心黑科技：`mod` 自修改工作臺與實戰套件（`herdr-essentials`）\n- **架構原則**：側邊欄、Tab 列、設定頁全部是 `mod`（一個資料夾＋一支 `main.js`）。**鐵律：不可直接改內建 `mod`（重啟會被覆蓋），必須複製一份改名後修改**。\n- **高價值實戰 `mod` 清單（皆由「向 Agent 說一句話」迭代而生）**：\n  1. **防誤殺 Tab**：原生 `herdr-app` 按 `×` 會直接結束程式；改寫後按 `×` 僅收進背景續跑，按垃圾桶才真正關閉。\n  2. **`k-pick`（用剛做好的工具叫 Agent 做下一個工具）**：按 `Ctrl+F12` 點選畫面上任何元素，自動框選截圖並附上「所屬 `mod`、檔案路徑與座標」貼給 Agent，精準指揮改 UI。\n  3. **跨機能力一覽（直接對應教練最在乎的 Skills 檢視！）**：在機器上按右鍵，**一頁看完該臺機器安裝了哪些 Agent、MCP 與 Skills**。\n  4. **視覺化模型與強度標記**：用寶石（Opus）、羽毛（Sonnet）、葉子（Haiku）與底色深淺一眼辨識各 Agent 算力。\n  5. **`k-chat`（主席制多 Agent 討論室）**：主席點名討論，其餘 Agent 唯讀不得改檔，達成共識後才授權單一 Agent 動手。\n  6. **`k-float` 與任務卡整合**：桌面常駐便利貼（即時同步檔案寫入）與 Agent 頂部掛載任務卡／Porthole 筆記整合。\n\n### 4. 部署落地與四大避坑清單\n- **跨機連線前提（`hc machine add <host>`）**：走純 SSH 通道，必須做到 **`ssh <host>` 完全免密碼、免互動確認**；常見四大卡關為：① SSH 設定檔殘留舊 IP；② 從未手動連線過導致 host key 驗證失敗；③ 未部署公鑰需輸入密碼；④ 遠端機器 `PATH` 未包含 `hc` 安裝路徑。\n- **操作紅線**：\n  1. 預設關 Tab 等於終止程式，務必先裝防誤殺 `mod` 或確認背景狀態。\n  2. **嚴禁 Agent 隨意重啟 `herdr-core`**（一重啟該機所有 Agent 全數受影響）。\n  3. 用指令開啟的終端機不會自動顯示於介面，須寫入對應主機的排版設定。\n  4. **同一個 Profile 不可同時開啟兩個視窗**（第二個視窗會搶走控制通道導致指令失效）；Windows 使用 symlink 安裝 `mod` 前須先開啟開發人員模式。\n\n### 5. 對教練「三機 AI 架構」與七維度評估框架的對照啟發\n- **直接回應昨日（Day 4506）實測疑問**：教練昨晚於 `iPhone Duo`、`Mac mini`、`MacBook Air` 裝完 `Herdr` 後發現似乎無法直接調用既有 `Skills`；本片揭示了新版 `herdr-app` ＋ `herdr-core` 的正確用法——它本身是**統一控臺與跨機派工匯流排（`hc send`）**，真正執行 `Skills` 的仍是跑在 `Mac mini` 或 `DGX Spark` 裡面的 Claude Code／Codex／OpenClaw Agent，並可透過自訂 `mod` 右鍵一覽各機已安裝的 `Skills` 與 MCP！\n- **保持芒格「機會成本」警覺**：導入前仍應對照今日建立的七維度評估框架（整合能力、可觀測性、資料治理、可移植性、系統韌性、維護成本、商業價值），避免為了客製 `mod` 介面反而花掉過多本應投入教學與顧問系統的時間。",
+    "action_raw": "- [ ] **驗證 `Mac mini` 端 `herdr-core`（`hc`）與無密碼 SSH 連通性**：若決定進一步測試新版 `herdr-app`，確保遠端 `Mac mini` 與 `DGX Spark` 僅安裝輕量 `herdr-core`（不裝舊版 TUI），並確認 `hc` 位於非互動 SSH 之 `PATH` 中。\n- [ ] **補齊防誤殺安全規則**：在任何 `herdr` 實戰環境中，優先比照 `AGENTS.md` 紅線封鎖 Agent 執行重啟整個 `herdr-core` 之危險指令，並避免手滑按 `×` 關掉正在執行的長任務 Tab。\n- [ ] **以「七維度工具評估表」決策是否納為主力控臺**：先以 1 個真實跨機任務（如從 `iPhone Duo`／`MacBook Air` 派工給 `Mac mini` 調用既有 `Skills` 產出檔案）實測可移植性與維護成本，確認省下的時間大於折騰成本後再正式納入日常主力。",
+    "note_file": "YouTube_pLeJcFy8eRA_別再用舊版_herdr_新版_herdr-app_剛上線_用_mod_讓_agent_自己修改介面_IDE全整合_把所有_Agent_全集中.md",
+    "note_relpath": "01.Notes/YouTube_pLeJcFy8eRA_別再用舊版_herdr_新版_herdr-app_剛上線_用_mod_讓_agent_自己修改介面_IDE全整合_把所有_Agent_全集中.md",
+    "mtime": 1795881747
+  },
+  {
     "vid": "bRzeYBijet8",
     "title": "YouTube 影片閱讀筆記：Orca又出了一個神仙功能，讓我效率暴增 (Orca Bot)",
     "channel": "雲八雲",
@@ -421,20 +444,6 @@
     "note_file": "YouTube_3yG6J45xJzM_半小時讀懂_哈佛必讀神作_經濟學原理_讀過這本書的人_從來不做虧本的選擇_個人致富思維與決策底層邏輯深度拆解_經濟學原理_曼昆_致富思維_半小時讀完_個人成長_.md",
     "note_relpath": "01.Notes/YouTube_3yG6J45xJzM_半小時讀懂_哈佛必讀神作_經濟學原理_讀過這本書的人_從來不做虧本的選擇_個人致富思維與決策底層邏輯深度拆解_經濟學原理_曼昆_致富思維_半小時讀完_個人成長_.md",
     "mtime": 1795802452
-  },
-  {
-    "vid": "pLeJcFy8eRA",
-    "title": "YouTube 影片閱讀筆記：別再用舊版 herdr! 新版 herdr-app 剛上線,用 mod 讓 agent 自己修改介面, IDE全整合，把所有 Agent 全集中",
-    "channel": "熱血吧 衝浪阿北",
-    "duration": "833",
-    "category": "AI 特工治理與架構",
-    "summary": "由特工自動研讀並萃取之深度技術筆記，收錄於 YouTube_pLeJcFy8eRA_別再用舊版_herdr_新版_herdr-app_剛上線_用_mod_讓_agent_自己修改介面_IDE全整合_把所有_Agent_全集中.md。",
-    "takeaways": [],
-    "analysis_raw": "> 待 AI Agent 閱讀逐字稿後，在此處進行深度重點提煉與分析...",
-    "action_raw": "",
-    "note_file": "YouTube_pLeJcFy8eRA_別再用舊版_herdr_新版_herdr-app_剛上線_用_mod_讓_agent_自己修改介面_IDE全整合_把所有_Agent_全集中.md",
-    "note_relpath": "01.Notes/YouTube_pLeJcFy8eRA_別再用舊版_herdr_新版_herdr-app_剛上線_用_mod_讓_agent_自己修改介面_IDE全整合_把所有_Agent_全集中.md",
-    "mtime": 1795802450
   },
   {
     "vid": "6ymCbelGu-U",

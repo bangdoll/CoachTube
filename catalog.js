@@ -1,5 +1,48 @@
 window.COACH_TUBE_CATALOG = [
   {
+    "vid": "bRzeYBijet8",
+    "title": "YouTube 影片閱讀筆記：Orca又出了一個神仙功能，讓我效率暴增 (Orca Bot)",
+    "channel": "雲八雲",
+    "duration": "696",
+    "category": "AI 特工治理與架構",
+    "summary": "早期版本 Bug（假忙碌／狀態脫節）：；作者實測多次遇到 Worker 其實已經停擺，但 Orca 任務卡仍顯示「進行中」，導致 Bot 誤判自己還在執行而回覆「我正在處理，你別急」，直到另派 Agent 檢查才發現已卡死。",
+    "takeaways": [
+      "早期版本 Bug（假忙碌／狀態脫節）：",
+      "作者實測多次遇到 Worker 其實已經停擺，但 Orca 任務卡仍顯示「進行中」，導致 Bot 誤判自己還在執行而回覆「我正在處理，你別急」，直到另派 Agent 檢查才發現已卡死。",
+      "啟示：不能只信任 Bot 的口頭回報，必須有確定性狀態檢查（例如實際檔案變更、Process 存活或外部 Watchdog）。",
+      "工作流固化原則（嚴防與 Bot 強耦合）：",
+      "修 Bug 或優化流程時，必須將規則寫回專案 Repository 的規範檔與 Skill 中，切忌只存在 Bot 的 Memory 裡，否則未來更換工具時會面臨嚴重鎖定風險。",
+      "Bot 切分粒度原則（切忌一倉一 Bot）：",
+      "單一 Repo 本身就應具備完整的 AGENTS.md 與 Skills，隨開新 Session 即可作業。",
+      "Bot 的正確定位是跨多個 Repo、跨多個 Agent、貫穿端到端業務流程的總管（例如整個自媒體影片產線）。"
+    ],
+    "analysis_raw": "### 1. 一句話核心洞察\n**Orca Bot 不是新的大模型，也不是新的 Agent Harness，而是架設在既有 CLI Agent（Codex、Claude Code、OpenCode、MiniMax 等）之上的「常駐型、具長期身份與記憶的跨倉編排者（Persistent Orchestrator）」。** 它的核心價值不是讓單一 Agent 變更強，而是把「人類當 Agent 專案經理、反覆在不同 Repo 與 Session 之間人工交接上下文」的苦力活，交給一個常駐 Bot 統籌。\n\n### 2. 核心架構與特色拆解\n| 維度 | Orca Bot 機制 | 解決的痛點 |\n| :--- | :--- | :--- |\n| **身份與記憶層** | 獨立的 `Soul`（職責定義）與 `Memory`（持續更新的經驗記憶），可掛載專屬 Skills 與 MCP | 打破單次 Session 失憶問題，無須每次重新交代背景與路徑 |\n| **模型與 Harness 解耦** | Bot 的身份與記憶**不綁死單一 Agent**；可用 Codex/Claude Code 做總管規劃，Worker 派給低成本模型（如 MiniMax），額度耗盡可無縫切換底層 Agent | 避免被單一廠商訂閱額度或框架綁死（相較於 Hermes Agent 等一體化套件更有彈性） |\n| **自動化與遠端執行** | 支援定時排程（如每日晨間任務）、事件觸發（GitHub Events），並可指定在本機或遠端 Linux 伺服器執行 | 支援多機協作與背景自動觸發，手機端也能對單一 Bot 入口下單 |\n| **多 Worker 動態派工** | Bot 負責拆解任務、派發多個獨立 Worker 進不同專案目錄工作、追蹤進度並彙報結果，人類可隨時介入任一 Worker 檢視或暫停 | 終結「寫稿倉 → 錄影環境倉 → 封面倉 → 剪輯倉 → 視覺倉 → 發布倉」的人工交接地獄 |\n\n### 3. 實測風險與三大治理避坑（極具參考價值）\n1. **早期版本 Bug（假忙碌／狀態脫節）**：\n   - 作者實測多次遇到 Worker 其實已經停擺，但 Orca 任務卡仍顯示「進行中」，導致 Bot 誤判自己還在執行而回覆「我正在處理，你別急」，直到另派 Agent 檢查才發現已卡死。\n   - **啟示**：不能只信任 Bot 的口頭回報，必須有確定性狀態檢查（例如實際檔案變更、Process 存活或外部 Watchdog）。\n2. **工作流固化原則（嚴防與 Bot 強耦合）**：\n   - 修 Bug 或優化流程時，**必須將規則寫回專案 Repository 的規範檔與 Skill 中**，切忌只存在 Bot 的 Memory 裡，否則未來更換工具時會面臨嚴重鎖定風險。\n3. **Bot 切分粒度原則（切忌一倉一 Bot）**：\n   - 單一 Repo 本身就應具備完整的 `AGENTS.md` 與 Skills，隨開新 Session 即可作業。\n   - Bot 的正確定位是**跨多個 Repo、跨多個 Agent、貫穿端到端業務流程的總管**（例如整個自媒體影片產線）。\n\n---",
+    "action_raw": "1. **對照現有九層塔架構定位**：\n   - Orca Bot 的 `Soul + Memory + Skills + Automation + 多 Worker 派工`，高度重疊於 OpenClaw 的 **Layer 4（編排層）+ Layer 5（技能層）+ Layer 7（運作層）**。\n   - 我們目前已採用單一主倉 SSOT（`00.AI-Notes_Local`）＋ `AGENTS.md` / `.agents/skills/` ＋ `Herdr (hc)` 跨機（Mac mini ⇄ DGX Spark）終端派工，本質上已經遵守了作者強調的「規則固化在倉庫、不與單一工具強耦合」鐵律。\n2. **可吸收的優化借鏡**：\n   - **單一業務入口思維**：針對重複性高的端到端流程（如「影片製片線」或「行銷內容線」），可在 Herdr 中透過角色模板（`~/.config/herdr-core/templates/`）或 OpenClaw Telegram 專屬指揮官入口封裝，降低手機端操作摩擦。\n   - **防假忙碌機制**：落實 `herdr-ops` 中的 `hc get` / `hc read` 狀態核驗與實際產出檔案驗證，避免僅憑代理口頭回覆誤判進度。\n3. **查證與採用提醒**：\n   - Orca Bot 目前處於快速迭代初期（已有任務狀態卡死 Bug），不建議直接取代 OpenClaw 既有的穩定治理與 Herdr 跨機調度，可列為觀察對象或僅在非核心沙盒環境試用。",
+    "note_file": "YouTube_bRzeYBijet8_Orca又出了一個神仙功能_讓我效率暴增_Orca_Bot.md",
+    "note_relpath": "01.Notes/YouTube_bRzeYBijet8_Orca又出了一個神仙功能_讓我效率暴增_Orca_Bot.md",
+    "mtime": 1795880200
+  },
+  {
+    "vid": "CsyDVkVUp9E",
+    "title": "YouTube 影片閱讀筆記：Grok Bot、Claude Duet 用不了？Orca 免費上手 AI 員工Bot",
+    "channel": "AI隨風",
+    "duration": "856",
+    "category": "AI 特工治理與架構",
+    "summary": "跨平台桌面工作台：支援 Mac、Windows、Linux，將終端機、檔案檢視、多 Agent 編排（Claude Code、Codex、Pi、OpenCode 等 CLI 工具）整合於單一介面。；低門檻建立 AI 員工：支援空白建立或套用範本（如 PR 評審），可自訂名稱、職責描述（Soul）、執行主機、底層 CLI Agent 與模型，並自動隨互動...",
+    "takeaways": [
+      "跨平台桌面工作台：支援 Mac、Windows、Linux，將終端機、檔案檢視、多 Agent 編排（Claude Code、Codex、Pi、OpenCode 等 CLI 工具）整合於單一介面。",
+      "低門檻建立 AI 員工：支援空白建立或套用範本（如 PR 評審），可自訂名稱、職責描述（Soul）、執行主機、底層 CLI Agent 與模型，並自動隨互動沉澱記憶（Memory）。",
+      "被動事件觸發（Connectors）：可串接 GitHub 等外部訊號源（於 Issue 或 PR 中 @OrcaBot 即可自動觸發任務並定時產出日報／週報）；目前對企業微信、飛書等中國本地通訊工具支援仍較弱。",
+      "可在提示詞中明定必須經人工審批的高風險動作（如合併 PR、修改資料庫配置），觸發時會標記待人工確認。",
+      "支援建立「Bot 群組」，將具業務關聯的多個 Bot（如研發助理＋產品經理）拉入同一群組透過 @ 協同。"
+    ],
+    "analysis_raw": "### 1. 一句話核心洞察\n**Orca 的 Bot 模式將多專案開發從「以資料夾／專案為中心」轉向「以職能角色對話為中心」，提供免費開源、不綁定單一模型、支援事件連接器與人工審批（HITL）的本地 AI 員工建置方案。**\n\n### 2. Orca Bot 實戰操作與核心能力\n1. **跨平台桌面工作台**：支援 Mac、Windows、Linux，將終端機、檔案檢視、多 Agent 編排（Claude Code、Codex、Pi、OpenCode 等 CLI 工具）整合於單一介面。\n2. **低門檻建立 AI 員工**：支援空白建立或套用範本（如 PR 評審），可自訂名稱、職責描述（Soul）、執行主機、底層 CLI Agent 與模型，並自動隨互動沉澱記憶（Memory）。\n3. **被動事件觸發（Connectors）**：可串接 GitHub 等外部訊號源（於 Issue 或 PR 中 `@OrcaBot` 即可自動觸發任務並定時產出日報／週報）；目前對企業微信、飛書等中國本地通訊工具支援仍較弱。\n4. **審批紅線與群組協作**：\n   - 可在提示詞中明定必須經人工審批的高風險動作（如合併 PR、修改資料庫配置），觸發時會標記待人工確認。\n   - 支援建立「Bot 群組」，將具業務關聯的多個 Bot（如研發助理＋產品經理）拉入同一群組透過 `@` 協同。\n\n### 3. 核心方法論：如何切分與設計你的 AI 員工（四步法）\n影片後半段提供了極具實務價值的 Bot 角色規劃框架，避免「單一全能 Bot 上下文爆炸」或「過度碎片化」：\n\n| 步驟 | 執行動作 | 實戰範例（以工程師為例） |\n| :--- | :--- | :--- |\n| **Step 1：盤點工作** | 列出每週高頻執行的所有具體事項 | 修 Bug、寫單元測試、審 PR、對需求、架構決策、寫週報、技術調研等 12 項 |\n| **Step 2：人機切分** | 剝離必須由人類親自承擔的高槓桿／溝通工作 | **人類保留**：跨部門對需求、架構決策、技術面談 |\n| **Step 3：授權分級** | 將 AI 任務分為「全自動結果導向」與「流程中需人工審批」 | **全自動**：單測、技術調研、群訊息摘要；**需審批**：修 Bug 工單、PR 合併、初期週報 |\n| **Step 4：依職能聚類** | 將同質性高的任務聚類為 2～3 個專屬 Bot，保護 Memory 純度 | 切分為 **研發助理**、**資訊秘書**、**技術參謀** 三個聚焦角色，人類只需審閱三份彙報 |\n\n---",
+    "action_raw": "1. **借鏡「四步職能切分法」優化 OpenClaw / Herdr 角色模板**：\n   - 本方法論與我們 OpenClaw 的 **綠線操作（全自動）vs. 紅線操作（HITL 必經審批）** 治理哲學高度一致。\n   - 可將教練每週高頻任務盤點後，明確對應到既有的三大類聚焦角色（例如：系統開發與維運、教學與內容產線、情報與市場調研），避免單一長對話導致 Context 汙染。\n2. **評估外部事件觸發缺口**：\n   - 若未來有 GitHub PR / Issue 自動觸發需求，可評估在既有 OpenClaw Webhook / Cron 或 Herdr 機制下補齊事件驅動層，不需為單一連接器切換整個底層編排工作台。\n3. **查證與採用提醒**：\n   - 影片介紹偏向初階上手示範，對多機跨網協作、資安沙盒與穩定性壓力測試著墨較少；導入企業或個人核心生產環境前，仍須優先驗證狀態可靠性與資料零刪除邊界。",
+    "note_file": "YouTube_CsyDVkVUp9E_Grok_Bot_Claude_Duet_用不了_Orca_免費上手_AI_員工Bot.md",
+    "note_relpath": "01.Notes/YouTube_CsyDVkVUp9E_Grok_Bot_Claude_Duet_用不了_Orca_免費上手_AI_員工Bot.md",
+    "mtime": 1795880200
+  },
+  {
     "vid": "a2AqVK4X9dc",
     "title": "YouTube 影片閱讀筆記：別只把 Antigravity CLI 當聊天框！Hook 改寫指令、直接匯入 Claude 外掛與 GitHub 驗證教學｜2026 agy 進階玩法",
     "channel": "YAHA學堂",

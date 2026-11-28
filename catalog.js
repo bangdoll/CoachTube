@@ -1,5 +1,28 @@
 window.COACH_TUBE_CATALOG = [
   {
+    "vid": "Jiqw82JgJ0c",
+    "title": "YouTube 影片閱讀筆記：【超級個體 18】訂了Gemini別隻拿來聊天！每月429小時L4雲端顯示卡跑ComfyUI，附Antigravity自動部署Skill",
+    "channel": "Doc_workBox",
+    "duration": "480",
+    "category": "超級個體與一人公司",
+    "summary": "背景：許多訂閱 Gemini（特別是 Google AI Ultra，每月約 100 美元方案）的使用者只把訂閱拿來聊天，忽略了方案內含的 Google Colab 雲端算力額度（Compute Units, CU）。；算力規模（以 Ultra 1,000 CU/月 為例）：",
+    "takeaways": [
+      "背景：許多訂閱 Gemini（特別是 Google AI Ultra，每月約 100 美元方案）的使用者只把訂閱拿來聊天，忽略了方案內含的 Google Colab 雲端算力額度（Compute Units, CU）。",
+      "算力規模（以 Ultra 1,000 CU/月 為例）：",
+      "Google Colab 提供 8 種運算機型（含全 CPU、2 款 TPU 與 4 款 NVIDIA GPU 機型，最高甚至包含 RTX Pro 6000 / G4 機型）。",
+      "L4 機型（NVIDIA Tesla L4，24GB VRAM）：性價比最高，適合日常 AI 生圖，每月最高可運行約 429 小時（全天 24 小時不間斷可跑近 18 天）。",
+      "G4 機型（RTX Pro 6000）：適合影片生成或模型訓練，每月最高可運行約 149 小時。",
+      "光是這項雲端 GPU 算力福利，折算雲端市價即已超過訂閱費本身。",
+      "安裝 Skill 與查詢機型說明：將 Skill 匯入 Antigravity，輸入「使用說明」，檢視各機型規格、CU 消耗率與對應可使用時數。",
+      "安裝 Colab CLI 並完成終端機授權：依 Skill 指引安裝 Colab CLI，透過終端機執行授權指令並開啟連結取得授權碼完成綁定，讓 Agent 能直接操控 Colab。"
+    ],
+    "analysis_raw": "### 1. 核心觀點與隱藏福利\n- **背景**：許多訂閱 Gemini（特別是 Google AI Ultra，每月約 100 美元方案）的使用者只把訂閱拿來聊天，忽略了方案內含的 **Google Colab 雲端算力額度（Compute Units, CU）**。\n- **算力規模（以 Ultra 1,000 CU/月 為例）**：\n  - Google Colab 提供 8 種運算機型（含全 CPU、2 款 TPU 與 4 款 NVIDIA GPU 機型，最高甚至包含 RTX Pro 6000 / G4 機型）。\n  - **L4 機型（NVIDIA Tesla L4，24GB VRAM）**：性價比最高，適合日常 AI 生圖，每月最高可運行約 **429 小時**（全天 24 小時不間斷可跑近 18 天）。\n  - **G4 機型（RTX Pro 6000）**：適合影片生成或模型訓練，每月最高可運行約 **149 小時**。\n  - 光是這項雲端 GPU 算力福利，折算雲端市價即已超過訂閱費本身。\n\n### 2. 影片核心方案：Antigravity + Colab CLI 自動部署 ComfyUI\n作者（Doc_workBox）封裝了一個 Antigravity Skill（下載來源：`https://drive.google.com/file/d/1eaWE-ziQvkuNErOmGz1euet2W822cGcB/view?usp=sharing`），讓 Agent 透過命令列工具自動在 Google Colab 部署純淨版 ComfyUI，核心流程如下：\n\n1. **安裝 Skill 與查詢機型說明**：將 Skill 匯入 Antigravity，輸入「使用說明」，檢視各機型規格、CU 消耗率與對應可使用時數。\n2. **安裝 Colab CLI 並完成終端機授權**：依 Skill 指引安裝 Colab CLI，透過終端機執行授權指令並開啟連結取得授權碼完成綁定，讓 Agent 能直接操控 Colab。\n3. **選擇機型與按需拉取模型**：\n   - 因 Colab 單次實例 SSD 空間有限（約 263GB），建議**按需拉取模型**而非一次全拉。\n   - 影片示範選擇 **L4 機型** 並拉取生圖模型（從 Hugging Face 下載）；因 Hugging Face 亦運行於 Google Cloud，跨內網下載速度可達 **300–400 MB/s**，十幾至二十 GB 模型僅需數十秒即可拉取完成。\n4. **掛載 Google Drive 實現資料持久化**：\n   - Colab 屬於一次性臨時運算環境，關機後本機資料會清空。\n   - 透過掛載訂閱附帶的大容量 Google Drive（Ultra 方案具 20TB+ 空間），將 ComfyUI 的 **輸入參考圖、輸出成果 (`output`)、工作流 (`workflows`) 與使用者設定** 全部映射至 Google Drive，關機後仍可隨時檢視作品並於下次一鍵恢復。\n5. **連接埠轉發（Port Forwarding）至本機 8888 埠**：\n   - 透過埠轉發將雲端 ComfyUI 介面映射至本機 `8888` 埠，瀏覽器直接開啟本機位址即可獲得與本地 ComfyUI 完全一致的操作體驗。\n6. **純淨環境與「備份關機」機制**：\n   - 預設僅預裝資源監控外掛（Crystools，於右上角即時顯示 GPU/VRAM/RAM 佔用），避免過多冗餘外掛。\n   - 若後續透過 Agent 額外安裝外掛或修改設定，關機前輸入「**備份關機**」，即可自動將外掛與設定備份至 Google Drive，下次重建實例時自動還原。\n\n### 3. 教學與一人公司工作流啟發\n- **算力零資本支出（CapEx → OpEx 既有訂閱活化）**：對一人公司或數位教學者而言，無須額外購買高階顯卡即可取得 24GB VRAM（L4）雲端生圖環境，且與本機 DGX Spark 形成互補（外出或輕量生圖直接起 Colab L4）。\n- **臨時算力 × 持久儲存分離架構**：將「運算節點（Colab）」與「狀態/資產層（Google Drive）」解耦，加上「備份關機」狀態快照，是雲端短生命週期環境的標準最佳實踐。\n- **查證提醒（安全與額度邊界）**：\n  - 第三方 Google Drive 下載之 Skill 必須先經 `skill-vetter` 紅旗掃描與原始碼審查，確認無外洩憑證、未授權反向代理或惡意指令後方可安裝。\n  - Colab 實際可用機型與 CU 消耗費率依 Google 帳號訂閱方案（Free / Pro / Pro+ / AI Pro / AI Ultra）與官方即時費率而異，實作前需確認自身帳號當下剩餘 CU 與連線權限。\n\n### 4. 可落地行動指南\n1. **安全審查外部 Skill**：先將影片說明欄提供之 Google Drive 壓縮檔下載至隔離目錄，依 `skill-vetter` 逐行檢查 `SKILL.md` 與所有腳本。\n2. **完成本地安裝與環境檢核**：審查通過後，依本地治理規範安裝 Skill，並確認本機 Colab CLI 環境與授權狀態。\n3. **實際於 Colab 部署一次 ComfyUI**：依照影片步驟啟動 L4（或帳號可用 GPU 機型）、掛載 Google Drive、拉取測試模型並透過本機埠轉發開啟 ComfyUI 驗證生圖與「備份關機」流程。\n4. **沉澱為教學與內部資產**：驗證完成後，將踩坑與操作重點納入教學案例或本地操作手冊。",
+    "action_raw": "",
+    "note_file": "YouTube_Jiqw82JgJ0c_超級個體_18_訂了Gemini別隻拿來聊天_每月429小時L4雲端顯示卡跑ComfyUI_附Antigravity自動部署Skill.md",
+    "note_relpath": "01.Notes/YouTube_Jiqw82JgJ0c_超級個體_18_訂了Gemini別隻拿來聊天_每月429小時L4雲端顯示卡跑ComfyUI_附Antigravity自動部署Skill.md",
+    "mtime": 1795883326
+  },
+  {
     "vid": "bRzeYBijet8",
     "title": "YouTube 影片閱讀筆記：Orca又出了一個神仙功能，讓我效率暴增 (Orca Bot)",
     "channel": "雲八雲",

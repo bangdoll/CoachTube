@@ -1,5 +1,28 @@
 [
   {
+    "vid": "YJNs1FGckpc",
+    "title": "YouTube 影片閱讀筆記：🚀超越Figma！讓Antigravity生成頂級設計師級的UI介面和影片：接入谷歌免費Stitch，從此UI設計沒有AI味！用18個MCP工具和16個Skills完成視覺設計、Design MD規範",
+    "channel": "AI超元域",
+    "duration": "586",
+    "category": "影音創作與自動化",
+    "summary": "純 Vibe Coding 的抽卡困境：非前端背景使用者直接把需求丟給 AI 生成介面，單頁看似尚可，但專案一複雜、頁面一增加，色彩、間距、字體與元件風格就會「東倒西歪、越改越醜」。；補齊 Antigravity 的視覺設計缺口：相較於 Claude 內建的 Design 能力，Antigravity 本身不內建專職 UI 畫布，透過接入對標 Figm...",
+    "takeaways": [
+      "純 Vibe Coding 的抽卡困境：非前端背景使用者直接把需求丟給 AI 生成介面，單頁看似尚可，但專案一複雜、頁面一增加，色彩、間距、字體與元件風格就會「東倒西歪、越改越醜」。",
+      "補齊 Antigravity 的視覺設計缺口：相較於 Claude 內建的 Design 能力，Antigravity 本身不內建專職 UI 畫布，透過接入對標 Figma 的 Google Stitch，即可把「設計決策」與「程式實作」專業分工。",
+      "前往 Google Stitch 官方網頁版 → 右上角頭像 → Stitch Settings → 建立 API Key。",
+      "在 Antigravity 中引入官方 Stitch Skills 倉庫與 MCP 配置檔，填入 API Key 並儲存生效。",
+      "生效後即可在 Antigravity 中呼叫 18 個 Stitch MCP 工具 與 16 個 Stitch Skills。",
+      "案例一：極簡呼吸冥想與專注計時行動端 App（耗時約 13 分鐘）",
+      "使用工具：enhance-prompt + Stitch MCP + design-md。",
+      "產出成果：完成「專注呼吸 / 節律統計 / 自訂場景」三大 Tab，支援深色/淺色主題切換、計時器互動與多種環境白噪音（清晨山谷、暴雨、深夜等）。"
+    ],
+    "analysis_raw": "### 1. 核心結論（Bottom Line Up Front）\nAI 寫前端之所以容易充滿「AI 模板味」或「多頁面風格跑偏」，根本原因不在於模型不會寫程式碼，而在於**缺少一份被鎖定的語義化設計規範（`DESIGN.md`）**。本片示範如何將 Google 官方免費的 UI 設計平台 **Google Stitch**，透過 **18 個 MCP 工具**與 **16 個官方 Skills** 接入 **Antigravity**，建立「**Stitch 專職視覺設計 → 自動提煉 `DESIGN.md` 鎖死規範 → Antigravity 轉成模組化 React 程式碼並於瀏覽器自動驗收 → 設計與程式碼雙向同步 → Remotion 一鍵渲染產品宣傳片**」的完整端到端工作流。\n\n---\n\n### 2. 解決的核心痛點\n- **純 Vibe Coding 的抽卡困境**：非前端背景使用者直接把需求丟給 AI 生成介面，單頁看似尚可，但專案一複雜、頁面一增加，色彩、間距、字體與元件風格就會「東倒西歪、越改越醜」。\n- **補齊 Antigravity 的視覺設計缺口**：相較於 Claude 內建的 Design 能力，Antigravity 本身不內建專職 UI 畫布，透過接入對標 Figma 的 Google Stitch，即可把「設計決策」與「程式實作」專業分工。\n\n---\n\n### 3. 核心架構與工作流拆解\n\n```text\n[模糊想法]\n   ↓ (enhance-prompt Skill：轉為專業設計術語)\n[Google Stitch 雲端設計平台] ←→ (18 個 Stitch MCP 工具)\n   ↓ (design-md Skill：提煉語義化設計系統)\n[DESIGN.md 設計規範 SSOT]\n   ↓ (react-components Skill：模組化前端開發)\n[Antigravity 生成 React 程式碼 + 內建瀏覽器自動化測試驗收]\n   ↓ 雙向同步（網頁版加功能 ⇄ 程式碼端加功能）\n[Remotion Skill：18–22 秒 1080p 60fps 產品發售宣傳片 MP4]\n```\n\n#### 官方 16 個 Stitch Skills 三大分組\n| 分組 | 核心職責 | 影片中點名的代表性 Skill |\n| :--- | :--- | :--- |\n| **第一組：設計生成與雙向同步** | 依設計系統生成高質感 UI 視覺稿，並在 Stitch 網頁版與本地 Antigravity 專案間雙向同步頁面與功能 | `generate-design`、專案同步相關 Skills |\n| **第二組：設計轉程式碼與產出** | 將 Stitch 視覺稿精準轉譯為可運作的模組化前端元件，或直接串接動態影片引擎產出宣傳片 | `react-components`、`remotion` |\n| **第三組：規範、提示詞與迭代輔助** | 把模糊口語改寫成專業設計 Prompt、從專案提煉 `DESIGN.md` 設計系統、管理視覺品味與設計規範 | `enhance-prompt`、`design-md`、`manage-design-system`、`taste-design` |\n\n#### 安裝與接通方式（影片流程）\n1. 前往 Google Stitch 官方網頁版 → 右上角頭像 → **Stitch Settings** → 建立 **API Key**。\n2. 在 Antigravity 中引入官方 Stitch Skills 倉庫與 MCP 配置檔，填入 API Key 並儲存生效。\n3. 生效後即可在 Antigravity 中呼叫 **18 個 Stitch MCP 工具** 與 **16 個 Stitch Skills**。\n\n---\n\n### 4. 影片兩大實戰案例拆解\n\n1. **案例一：極簡呼吸冥想與專注計時行動端 App（耗時約 13 分鐘）**\n   - **使用工具**：`enhance-prompt` + Stitch MCP + `design-md`。\n   - **產出成果**：完成「專注呼吸 / 節律統計 / 自訂場景」三大 Tab，支援深色/淺色主題切換、計時器互動與多種環境白噪音（清晨山谷、暴雨、深夜等）。\n   - **驗證與同步**：Antigravity 自動於內建瀏覽器點擊切換主題與功能進行 QA 測試，同時自動同步回 Google Stitch 網頁版供檢視與執行。\n\n2. **案例二：限量球鞋發售電商頁 + 宣傳片 + 雙向迭代**\n   - **使用工具**：串聯設計品味、設計系統管理、`DESIGN.md` 綁定、頁面生成與 `react-components`。\n   - **互動功能**：建立多頁限量球鞋發售與抽籤互動介面，去除了常見 AI 模板感。\n   - **Remotion 宣傳片**：直接對專案全部頁面呼叫 `remotion` Skill，渲染出 18–22 秒、1920×1080 60fps 具鏡頭特寫與轉場動畫的產品發售宣傳片 MP4。\n   - **雙向同步實測**：\n     - **設計端 → 程式端**：在 Stitch 網頁版新增「球鞋 360 度旋轉檢視」，回到 Antigravity 下指令用 `react-components` 執行輕量 UI 同步即完成對齊。\n     - **程式端 → 瀏覽器驗收**：在 Antigravity 端新增「個人數位鞋櫃抽屜頁（中籤後自動收入對應配色、尺碼與限量編號）」，耗時約 4 分鐘完成開發與自動測試。\n\n---\n\n### 5. 查證提醒與安全治理邊界\n- **語音轉錄專有名詞校正**：本筆記逐字稿來自 Groq Whisper 音訊轉錄，原逐字稿中將 `Stitch` 辨識為 `Space / Stage / speech`、`Claude Design` 辨識為 `Cloud Design`、`Vibe Coding` 辨識為 `Webcoding`、`DESIGN.md` 辨識為 `DesignMD`，以上深度分析皆已依影片標題與上下文校正還原。\n- **第三方倉庫安全審查紅線**：切勿直接照影片指示把未經審查的第三方 GitHub 倉庫一鍵安裝進本機 Antigravity；導入前必須先走 `github-repo-intake` 與 `skill-vetter` 審查權限、MCP 行為與腳本內容。\n- **憑證與額度查證**：Stitch API Key 屬於機密憑證，寫入設定前必須經 HITL 確認且不得外洩至 Git；Google Stitch 免費額度、API 速率限制與商用條款須以 Google 官方最新文件為準（目前標記為待實測查證）。\n\n---",
+    "action_raw": "結合目前本機已有的 `leon-design`、`web-design-engineer`、`hyperframes` 與 `remotion-to-hyperframes` 技能生態，這套方法論能立即為教練的產品線（`rd.coach` 官網、CoachTube、StudentCRM、蘋果總裁班學習空間、課程銷售頁）帶來三個高槓桿升級：\n\n1. **導入「先寫 `DESIGN.md` 再寫前端」鐵律（零成本、立即落地）**：\n   - 就算尚未接入 Stitch MCP，也可立即為教練的核心品牌與產品（例如 `rd.coach` / 蘋果總裁班 / CoachTube）建立專屬的 `DESIGN.md` 設計規範 SSOT，結合現有 `leon-design` 與 `web-design-engineer`，徹底消除未來改版時的「AI 味」與多頁風格漂移。\n2. **安全評估並導入 Google Stitch MCP + 官方 Skills（需 HITL 與安全審查）**：\n   - 先由特工以唯讀模式檢索 Google 官方 Stitch MCP / Skills 倉庫，產出安全審查報告（確認 18 個 MCP 工具權限與 16 個 Skills 來源）；待教練提供 Stitch API Key 並核准後，再正式接入 Antigravity。\n3. **打通「UI 設計稿 → 動態產品宣傳片」產線（與現有 `hyperframes` 整合）**：\n   - 將影片中 `Stitch → Remotion` 的概念與我們現有的 `remotion-to-hyperframes`、`website-to-hyperframes` 串接，讓未來每一次課程銷售頁或 AI 工具作品上線時，都能同步自動產出 20 秒 1080p 60fps 的高質感短影音宣傳素材，並轉化為「蘋果總裁班 / AI 工作流實戰」的爆款教學案例。",
+    "note_file": "YouTube_YJNs1FGckpc_超越Figma_讓Antigravity生成頂級設計師級的UI介面和影片_接入谷歌免費Stitch_從此UI設計沒有AI味_用18個MCP工具和16個Skill.md",
+    "note_relpath": "01.Notes/YouTube_YJNs1FGckpc_超越Figma_讓Antigravity生成頂級設計師級的UI介面和影片_接入谷歌免費Stitch_從此UI設計沒有AI味_用18個MCP工具和16個Skill.md",
+    "mtime": 1795969175
+  },
+  {
     "vid": "WewIpaqfYyE",
     "title": "YouTube 影片閱讀筆記：民調狂贏17% 開票卻輸12萬 【沈伯洋的洋流 到底怎麼輸的？】",
     "channel": "cheap",

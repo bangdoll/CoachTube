@@ -279,6 +279,7 @@
   .main-content {
     margin-left: 240px;
     flex: 1;
+    min-width: 0;
     padding: 20px 28px 60px;
     max-width: 1600px;
   }

@@ -1,5 +1,28 @@
 [
   {
+    "vid": "hDKxHDmx3BU",
+    "title": "YouTube 影片閱讀筆記：1.7MB 純 Rust 挑戰無頭 Blender！本週 5 個頻道還沒講過的 GitHub 開源專案｜GitHub 一週熱點 #3",
+    "channel": "逃離預設值",
+    "duration": "340",
+    "category": "AI 特工治理與架構",
+    "summary": "為 AI Agent 重新設計「語意層」，而非硬包人類 GUI：；Forma 之所以能用 1.7 MB 解決 Blender Python 腳本常炸掉的痛點，關鍵不在體積小，而在改用「宣告式管道語法＋語意選取器＋零 GPU 四視角驗收圖」——這與我們前幾天拆解 Editkin（EditGraph＋auditReceipt）屬於同一場典範轉移：好用的 A...",
+    "takeaways": [
+      "為 AI Agent 重新設計「語意層」，而非硬包人類 GUI：",
+      "Forma 之所以能用 1.7 MB 解決 Blender Python 腳本常炸掉的痛點，關鍵不在體積小，而在改用「宣告式管道語法＋語意選取器＋零 GPU 四視角驗收圖」——這與我們前幾天拆解 Editkin（EditGraph＋auditReceipt）屬於同一場典範轉移：好用的 Agent 工具必須提供強型別、低歧義、可視覺驗收的結構化介面。",
+      "輕量原生＋區網直連＋MCP 正在取代笨重雲端中繼：",
+      "CrossDesk 結合「區網純 IP 直連＋DeskHub 多機監控牆＋本地 MCP」，對同時管理 Mac mini、筆電與遠端 DGX Spark 的多機協作架構具有極高參考價值。",
+      "零維運自動化情報哨兵（PortWatch-VI 範式）：",
+      "每 3 小時自動巡邏＋自動打上「未驗證警示」＋0–100 客觀里程碑計分，完全是把「抗幻覺、證據為本」落實成自動化公開儀表板的絕佳範例。",
+      "本筆記逐字稿為透過 yt-dlp 2026.11.23 下載完整音軌並以 Groq Whisper 轉錄產出（故原始逐字稿中部分英文專案名與術語出現同音字如 FOMA/4MARC→Forma、Poorwatch-VI→PortWatch-VI、3GS→Three.js、Cloudflare Walkers→Cloudflare Workers，分析段落已還原正確專有名詞）。",
+      "影片中所有星數與效能數據均為 2026 年 12 月初節目播報快照（且明確標註 LLM.asm 數據屬作者自測），實際導入任何專案前均須依 github-repo-intake 規範逐一查核官方 Repo 最新程式碼與授權條款。"
+    ],
+    "analysis_raw": "### 1. 一句話核心結論\n這支影片（《逃離預設值》GitHub 一週熱點 #3，統計 12/01–12/06）跳過上週已介紹的榜單常客，精準拆解本週前十名中 **5 個全新開源專案**（合計七天吸金 20,600+ 顆星），揭示 2026 年底開源生態的兩大加速極端：**一邊把工具壓到極致輕量並原生長出 MCP 供 AI Agent 呼叫（`Forma`、`CrossDesk`、`OpenGame`）；另一邊挑戰裸機底層極限（`LLM.asm`）與零維運自動化情報儀表板（`PortWatch-VI`）**。\n\n---\n\n### 2. 本週 5 個全新開源專案總覽對照表\n\n| 官方名次 | 專案名稱 | 本週漲星 / 總星數 | 授權條款 | 核心定位與技術亮點 | 實務風險與限制提醒 |\n| :---: | :--- | :---: | :---: | :--- | :--- |\n| **#10** | **`OpenGame`** | `+3,428` / `5.6k` | `Apache-2.0` | TypeScript 本地遊戲工作臺，內建 25 套可玩遊戲模板（Three.js 3D／像素／直式），透過 Skill＋MCP 接上 20+ 本地寫碼代理，支援換皮、無頭自動試玩與打包至 itch.io／Telegram 等平台。 | 需 Node `22.18+` 與 Git LFS，素材與推論須自備 API Key；勿把 README 的「10 萬美元／3A 級」口號當變現保證。 |\n| **#8** | **`LLM.asm`** | `+3,867` / `6k+` | `MIT` | 純 x86-64 NASM＋手寫 NVIDIA Ampere SASS 組合語言，自 UEFI Ring 0 裸機啟動（無 Linux、無 CUDA、無標準 C 函式庫）；內建微型 C 編譯器即時熱重載模型自寫小程式。 | 作者 README 自測（RTX 3090 64K 上下文宣稱 150 tok/s）**非第三方獨立驗證**；高度綁定特定硬體，僅適合底層研究，不適合日常正式推論。 |\n| **#7** | **`CrossDesk`** | `+4,025` / `11.8k` | `GPL-3.0`（預設 dev） | C++＋自研 MiniRTC 跨全平台輕量遠端桌面（含免安裝 Web 客戶端），支援 H.265／AV1、雙欄傳檔、**DeskHub 多機監控牆**、**區網純 IP 直連免雲端信令**，且正開發 CLI 與本地 MCP 供 Agent 授權控機。 | 行動端與網頁版目前僅支援「控制端」，受控主機以桌機為主；GPL-3.0 商用修改須遵守開源規範。 |\n| **#6** | **`Forma`** | `+4,552` / `9.4k` | `GPL-3.0+` | 純 Rust 打造的 AI Agent 專用**無頭 3D 建模引擎**：原生僅 **`1.7 MB`**、WASM 僅 **`0.8 MB`**（對比 953 MB 無頭 Blender 縮小約 530 倍）；用宣告式管道＋語意選取器避免頂點編號錯位，內建零 GPU 四視角預覽、工程藍圖與 4 工具 MCP Server，支援 GLB／STL／STEP。 | 專攻精準幾何建模，**不取代** Blender 的材質、光追與角色動畫；GPL-3.0+ 商業嵌入須留意授權。 |\n| **#5** | **`PortWatch-VI`** | `+4,763` / `8.5k` | **無授權檔（保留所有權利）** | GitHub Pages 純靜態社群進度追蹤儀表板（不託管遊戲檔與金鑰）；以 **GitHub Actions 每 3 小時自動巡邏腳本**同步 commit 與 DMCA 狀態、對無證據宣稱自動標註「未驗證警示」並以 0–100 里程碑計分。 | **無開源授權檔（All Rights Reserved）**，未獲授權前不可隨意改作分發。 |\n\n---\n\n### 3. 三大跨專案架構趨勢洞察\n\n1. **為 AI Agent 重新設計「語意層」，而非硬包人類 GUI**：\n   - `Forma` 之所以能用 `1.7 MB` 解決 Blender Python 腳本常炸掉的痛點，關鍵不在體積小，而在改用**「宣告式管道語法＋語意選取器＋零 GPU 四視角驗收圖」**——這與我們前幾天拆解 `Editkin`（`EditGraph`＋`auditReceipt`）屬於同一場典範轉移：**好用的 Agent 工具必須提供強型別、低歧義、可視覺驗收的結構化介面**。\n2. **輕量原生＋區網直連＋MCP 正在取代笨重雲端中繼**：\n   - `CrossDesk` 結合「區網純 IP 直連＋DeskHub 多機監控牆＋本地 MCP」，對同時管理 Mac mini、筆電與遠端 DGX Spark 的多機協作架構具有極高參考價值。\n3. **零維運自動化情報哨兵（`PortWatch-VI` 範式）**：\n   - 每 3 小時自動巡邏＋自動打上「未驗證警示」＋0–100 客觀里程碑計分，完全是把「抗幻覺、證據為本」落實成自動化公開儀表板的絕佳範例。\n\n---\n\n### 4. 事實查核與閱讀提醒\n- 本筆記逐字稿為透過 `yt-dlp 2026.11.23` 下載完整音軌並以 **Groq Whisper** 轉錄產出（故原始逐字稿中部分英文專案名與術語出現同音字如 `FOMA`/`4MARC`→`Forma`、`Poorwatch-VI`→`PortWatch-VI`、`3GS`→`Three.js`、`Cloudflare Walkers`→`Cloudflare Workers`，分析段落已還原正確專有名詞）。\n- 影片中所有星數與效能數據均為 2026 年 12 月初節目播報快照（且明確標註 `LLM.asm` 數據屬作者自測），實際導入任何專案前均須依 `github-repo-intake` 規範逐一查核官方 Repo 最新程式碼與授權條款。",
+    "action_raw": "1. **評估 `CrossDesk` 作為 Mac mini／筆電／DGX Spark 多機遠端備援**：\n   - 針對近期頻繁使用「手機／筆電遠端控制 Mac mini Chrome 處理 Heptabase 原圖歸檔」的痛點，可先追蹤 `CrossDesk` 的區網純 IP 直連與本地 MCP 進展（待穩定後再依 `github-repo-intake` 隔離評估，不盲目安裝）。\n2. **借鏡 `PortWatch-VI` 的「未驗證自動警示＋0–100 里程碑計分」強化巡航報告**：\n   - 在 OpenClaw 的情報流與每週教學／專案進度儀表板中，導入「缺乏原始證據自動標記未驗證」與客觀進度計分，進一步落實 `AGENTS.md` 的 `[VERIFIED_SRC]` 治理標準。\n3. **將「`Forma`（1.7 MB 語意介面）vs 傳統人類 GUI 腳本」納入 AI 工程教學案例**：\n   - 搭配 `Editkin` 案例，在進階課堂向學員說明為何 AI 時代的新一代軟體都會朝「極致輕量核心＋宣告式語意指令＋原生 MCP＋視覺回驗」演進。",
+    "note_file": "YouTube_hDKxHDmx3BU_1.7MB_純_Rust_挑戰無頭_Blender_本週_5_個頻道還沒講過的_GitHub_開源專案_GitHub_一週熱點_3.md",
+    "note_relpath": "01.Notes/YouTube_hDKxHDmx3BU_1.7MB_純_Rust_挑戰無頭_Blender_本週_5_個頻道還沒講過的_GitHub_開源專案_GitHub_一週熱點_3.md",
+    "mtime": 1796661179
+  },
+  {
     "vid": "lAsBtmaoCvA",
     "title": "YouTube 影片閱讀筆記：我靠 Agent 開掛的一年",
     "channel": "阿方EricFang",

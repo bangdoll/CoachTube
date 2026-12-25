@@ -1,5 +1,19 @@
 window.COACH_TUBE_CATALOG = [
   {
+    "vid": "NOPKDsBp4QU",
+    "title": "3位矽谷 AI 開發者的 5 條 AI 協作經驗（曉輝博士）",
+    "channel": "曉輝博士（`@Dr.Xiaohui`）",
+    "duration": "721",
+    "category": "本地算力與硬體",
+    "summary": "由特工自動研讀並萃取之深度技術筆記，收錄於 YouTube_NOPKDsBp4QU.md。",
+    "takeaways": [],
+    "analysis_raw": "",
+    "action_raw": "",
+    "note_file": "YouTube_NOPKDsBp4QU.md",
+    "note_relpath": "01.Notes/YouTube_NOPKDsBp4QU.md",
+    "mtime": 1798173332
+  },
+  {
     "vid": "0PWddqt_dtk",
     "title": "YouTube 影片閱讀筆記：我用 Claude 手搓了一個 Skydive，只花費 3 美元！GitHub 免費開源實操分享",
     "channel": "優米洞察 Yomi Insight（原名：`优米洞察Yomi Insight`）",
